@@ -1,0 +1,314 @@
+<!-- INICIO RÁPIDO - PUJAZO.com -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUJAZO - Comenzar Ahora</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 900px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    .content {
+      padding: 3rem 2rem;
+    }
+    .step {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #eee;
+    }
+    .step:last-child {
+      border-bottom: none;
+    }
+    .step-number {
+      background: #667eea;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .step-content h3 {
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+    .step-content p {
+      color: #666;
+      line-height: 1.6;
+    }
+    .code-block {
+      background: #f5f5f5;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      flex: 1;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+    .btn-secondary {
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+    .btn-secondary:hover {
+      background: #f0f0f0;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+      padding: 2rem 0;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+    .feature {
+      text-align: center;
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .feature h4 {
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+    .feature p {
+      color: #999;
+      font-size: 0.9rem;
+    }
+    .warning {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1.5rem 0;
+    }
+    .success {
+      background: #d4edda;
+      border-left: 4px solid #28a745;
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 768px) {
+      .header h1 { font-size: 2rem; }
+      .step { flex-direction: column; }
+      .buttons { flex-direction: column; }
+      .btn { flex: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔨 PUJAZO.com</h1>
+      <p>Plataforma de Subastas Online | Guía de Instalación</p>
+    </div>
+
+    <div class="content">
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">💻</div>
+          <h4>Full Stack</h4>
+          <p>Frontend + Backend Completo</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🛒</div>
+          <h4>Shopify Ready</h4>
+          <p>Integración automática</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">💳</div>
+          <h4>Stripe Integrado</h4>
+          <p>Pagos seguros</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <h4>Rápido</h4>
+          <p>Node.js + MongoDB</p>
+        </div>
+      </div>
+
+      <div class="success">
+        ✅ <strong>¡Felicidades!</strong> Tu proyecto PUJAZO está 100% listo para instalar y usar.
+      </div>
+
+      <h2 style="margin: 2rem 0 1rem; color: #333;">🚀 Pasos de Instalación</h2>
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Instalar Dependencias</h3>
+          <p>Abre tu terminal en la carpeta del proyecto y ejecuta:</p>
+          <div class="code-block">npm install</div>
+          <p>Esto descargará todas las librerías necesarias (~150MB)</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Configurar Variables de Entorno</h3>
+          <p>Copia el archivo de ejemplo:</p>
+          <div class="code-block">cp .env.example .env</div>
+          <p>Luego edita `.env` con tus credenciales:</p>
+          <div class="code-block">MONGODB_URI=mongodb://localhost:27017/pujazo<br>
+JWT_SECRET=tu_clave_secreta<br>
+STRIPE_SECRET_KEY=sk_test_xxxxx<br>
+SHOPIFY_ACCESS_TOKEN=shpat_xxxxx</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Instalar MongoDB (Opcional)</h3>
+          <p>Si usas MongoDB local (no recomendado para producción):</p>
+          <div class="code-block">
+            Windows: Descarga desde mongodb.com<br>
+            Mac: brew install mongodb-community<br>
+            Linux: sudo apt install mongodb
+          </div>
+          <p>O usa MongoDB Atlas (gratis): <strong>atlas.mongodb.com</strong></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Iniciar el Servidor</h3>
+          <p>Ejecuta:</p>
+          <div class="code-block">npm start</div>
+          <p>O en modo desarrollo (con auto-reload):</p>
+          <div class="code-block">npm run dev</div>
+          <p>Tu servidor estará en: <strong>http://localhost:3000</strong></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>¡Accede a PUJAZO!</h3>
+          <p>Abre tu navegador y ve a:</p>
+          <div class="code-block">http://localhost:3000</div>
+          <p>Crea una cuenta y comienza a crear subastas 🎉</p>
+        </div>
+      </div>
+
+      <div class="warning">
+        ⚠️ <strong>Importante:</strong> Antes de usar en producción, cambia JWT_SECRET y asegúrate de que tu MongoDB esté protegida.
+      </div>
+
+      <h2 style="margin: 2rem 0 1rem; color: #333;">📚 Documentación</h2>
+      
+      <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+        <p><strong>📖 README.md</strong> - Guía completa de instalación y uso</p>
+        <p><strong>🛍️ SHOPIFY_INTEGRATION.md</strong> - Cómo conectar Shopify</p>
+        <p><strong>📱 GUIA_DE_USO.md</strong> - Tutorial para usuarios</p>
+      </div>
+
+      <h2 style="margin: 2rem 0 1rem; color: #333;">💡 Primeras Acciones</h2>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div style="background: #f0f4ff; padding: 1.5rem; border-radius: 8px;">
+          <h4>👤 Usuario de Prueba</h4>
+          <p>Crea una cuenta y prueba:</p>
+          <ul style="margin: 1rem 0; color: #666; font-size: 0.9rem;">
+            <li>✅ Crear una subasta</li>
+            <li>✅ Buscar subastas</li>
+            <li>✅ Realizar pujas</li>
+            <li>✅ Ver perfil</li>
+          </ul>
+        </div>
+        <div style="background: #fff0f5; padding: 1.5rem; border-radius: 8px;">
+          <h4>🔗 Conectar Shopify</h4>
+          <p>Para sincronizar productos:</p>
+          <ul style="margin: 1rem 0; color: #666; font-size: 0.9rem;">
+            <li>1️⃣ Configura credenciales</li>
+            <li>2️⃣ Crea webhook</li>
+            <li>3️⃣ Sincroniza productos</li>
+            <li>4️⃣ ¡Empieza a vender!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <a href="#" onclick="alert('Abre README.md para más detalles'); return false;" class="btn btn-secondary">
+          📖 Ver Documentación
+        </a>
+        <a href="#" onclick="alert('Accede a http://localhost:3000 después de npm start'); return false;" class="btn btn-primary">
+          🚀 Comenzar
+        </a>
+      </div>
+
+      <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #eee; text-align: center; color: #999;">
+        <p>PUJAZO.com © 2026 - Plataforma de Subastas Online</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Hecho con ❤️ para subastadores</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

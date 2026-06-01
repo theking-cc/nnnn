@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUJAZO - Plataforma de Subastas Online</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-brand">
+        <i class="fas fa-gavel"></i> <strong>PUJAZO</strong>
+      </div>
+      <div class="navbar-menu" id="navbarMenu">
+        <a href="/" class="nav-link active">Inicio</a>
+        <a href="#subastas" class="nav-link">Subastas</a>
+      </div>
+      <div class="navbar-buttons">
+        <input type="text" id="searchInput" placeholder="Buscar subastas..." class="search-box">
+        <button class="btn-primary hidden" id="createAuctionNavBtn" onclick="showCreateAuctionModal()">
+          <i class="fas fa-plus"></i> Crear Subasta
+        </button>
+        <button class="btn-secondary" id="loginBtn" onclick="showLoginModal()">Ingresar</button>
+        <button class="btn-primary" id="registerBtn" onclick="showRegisterModal()">Registrarse</button>
+        <div class="btn-profile hidden" id="profileBtn" style="display: flex; align-items: center; gap: 0.5rem;">
+          <button class="btn-secondary" onclick="showProfile()" style="border: none; cursor: pointer; padding: 0.6rem 1rem;">
+            <i class="fas fa-user-circle"></i> <span id="profileUsername">Perfil</span>
+          </button>
+          <button class="btn-danger" onclick="logout()" style="border: none; cursor: pointer; padding: 0.6rem 1rem; background: #dc3545;">
+            <i class="fas fa-sign-out-alt"></i> Salir
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>🔨 Bienvenido a PUJAZO</h1>
+      <p>La plataforma más competitiva de subastas en línea. Compra, vende y gana las mejores ofertas.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="document.getElementById('subastas').scrollIntoView()">
+          <i class="fas fa-search"></i> Explorar Subastas
+        </button>
+        <button class="btn-secondary" onclick="showCreateAuctionModal()">
+          <i class="fas fa-plus"></i> Crear Subasta
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Auctions -->
+  <section class="auctions-section" id="subastas">
+    <div class="container">
+      <div class="section-header">
+        <h2>Subastas Destacadas</h2>
+        <div class="filters">
+          <select id="sortSelect" onchange="sortAuctions()">
+            <option value="-createdAt">Más recientes</option>
+            <option value="endDate">Terminan pronto</option>
+            <option value="-currentPrice">Precio más alto</option>
+            <option value="currentPrice">Precio más bajo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="auctions-grid" id="auctionsGrid">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stat-card">
+        <h3>15,234</h3>
+        <p>Subastas Activas</p>
+      </div>
+      <div class="stat-card">
+        <h3>52,891</h3>
+        <p>Usuarios Activos</p>
+      </div>
+      <div class="stat-card">
+        <h3>$2.3M</h3>
+        <p>Volumen de Ventas</p>
+      </div>
+      <div class="stat-card">
+        <h3>98.5%</h3>
+        <p>Satisfacción del Cliente</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-section">
+        <h4>Sobre PUJAZO</h4>
+        <p>La plataforma más segura y confiable de subastas en línea. Compra y vende con confianza.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Enlaces Rápidos</h4>
+        <ul>
+          <li><a href="/help.html">Centro de Ayuda</a></li>
+          <li><a href="/terms.html">Términos de Servicio</a></li>
+          <li><a href="/privacy.html">Política de Privacidad</a></li>
+          <li><a href="/contact.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Conecta con Nosotros</h4>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 PUJAZO.com - Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('loginModal')">&times;</span>
+      <h2>Ingresar a PUJAZO</h2>
+      <form onsubmit="handleLogin(event)">
+        <input type="email" placeholder="Correo electrónico" required>
+        <input type="password" placeholder="Contraseña" required>
+        <button type="submit" class="btn-primary">Ingresar</button>
+        <p>¿No tienes cuenta? <a href="#" onclick="switchModal('loginModal', 'registerModal')">Registrarse</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('registerModal')">&times;</span>
+      <h2>Crear Cuenta en PUJAZO</h2>
+      <form onsubmit="handleRegister(event)">
+        <input type="text" placeholder="Nombre de usuario" required>
+        <input type="email" placeholder="Correo electrónico" required>
+        <input type="password" placeholder="Contraseña" required>
+        <input type="password" placeholder="Confirmar contraseña" required>
+        <button type="submit" class="btn-primary">Registrarse</button>
+        <p>¿Ya tienes cuenta? <a href="#" onclick="switchModal('registerModal', 'loginModal')">Ingresar</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Auction Modal -->
+  <div id="createAuctionModal" class="modal hidden">
+    <div class="modal-content large">
+      <span class="close" onclick="closeModal('createAuctionModal')">&times;</span>
+      <h2>Crear Nueva Subasta</h2>
+      <form onsubmit="handleCreateAuction(event)">
+        <div class="form-group">
+          <label>Título del Producto</label>
+          <input type="text" placeholder="Ej: iPhone 14 Pro" required>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea placeholder="Describe tu producto..." required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Categoría</label>
+            <select required>
+              <option>Electrónica</option>
+              <option>Arte</option>
+              <option>Deportes</option>
+              <option>Moda</option>
+              <option>Joyas</option>
+              <option>Coleccionables</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Precio Inicial ($)</label>
+            <input type="number" placeholder="100" min="1" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha de Finalización</label>
+            <input type="datetime-local" required>
+          </div>
+          <div class="form-group">
+            <label>Duración de Envío (días)</label>
+            <input type="number" placeholder="5" min="1" max="30">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Crear Subasta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auction Detail Modal -->
+  <div id="auctionDetailModal" class="modal hidden">
+    <div class="modal-content auction-detail">
+      <span class="close" onclick="closeModal('auctionDetailModal')">&times;</span>
+      <div class="auction-detail-content" id="auctionDetail">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

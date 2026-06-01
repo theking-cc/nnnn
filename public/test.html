@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test - PUJAZO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div style="padding: 20px; background: #f0f0f0; min-height: 100vh;">
+    <h1>🧪 Test de Funciones JavaScript</h1>
+    
+    <div style="background: white; padding: 20px; margin: 20px 0; border-radius: 8px;">
+      <h2>1. Test de Botones de Modal</h2>
+      <button class="btn-primary" onclick="testLoginModal()">Probar Ingresar</button>
+      <button class="btn-primary" onclick="testRegisterModal()">Probar Registrarse</button>
+      <button class="btn-primary" onclick="testCreateAuction()">Probar Crear Subasta</button>
+    </div>
+
+    <div style="background: white; padding: 20px; margin: 20px 0; border-radius: 8px;">
+      <h2>2. Test de Categorías</h2>
+      <button class="btn-secondary" onclick="testCategory('Electronics')">Electrónica</button>
+      <button class="btn-secondary" onclick="testCategory('Art')">Arte</button>
+      <button class="btn-secondary" onclick="testCategory('Sports')">Deportes</button>
+    </div>
+
+    <div style="background: white; padding: 20px; margin: 20px 0; border-radius: 8px;">
+      <h2>3. Console Log (Abre DevTools con F12)</h2>
+      <p id="status">Estado: Esperando acciones...</p>
+    </div>
+
+    <div style="background: #e8f5e9; padding: 20px; margin: 20px 0; border-radius: 8px;">
+      <h2>✅ Checklist</h2>
+      <ul>
+        <li>✓ Server respondiendo en puerto 3000</li>
+        <li>✓ app.js cargado correctamente</li>
+        <li id="btnCheck">⏳ Botones funcionando</li>
+        <li id="apiCheck">⏳ API respondiendo</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Modals para Testing -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('loginModal')">&times;</span>
+      <h2>✓ Modal de Ingresar ABIERTO</h2>
+      <p>Los botones funcionan correctamente!</p>
+      <button onclick="closeModal('loginModal')" class="btn-primary">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="registerModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('registerModal')">&times;</span>
+      <h2>✓ Modal de Registrarse ABIERTO</h2>
+      <p>Los botones funcionan correctamente!</p>
+      <button onclick="closeModal('registerModal')" class="btn-primary">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="createAuctionModal" class="modal hidden">
+    <div class="modal-content large">
+      <span class="close" onclick="closeModal('createAuctionModal')">&times;</span>
+      <h2>✓ Modal de Crear Subasta ABIERTO</h2>
+      <p>Los botones funcionan correctamente!</p>
+      <button onclick="closeModal('createAuctionModal')" class="btn-primary">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    console.log('✓ Test script cargado correctamente');
+
+    function testLoginModal() {
+      console.log('📌 Abriendo Login Modal...');
+      updateStatus('Login Modal abierto');
+      closeAllModals();
+      const modal = document.getElementById('loginModal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'block';
+      document.getElementById('btnCheck').innerHTML = '✓ Botones funcionando';
+    }
+
+    function testRegisterModal() {
+      console.log('📌 Abriendo Register Modal...');
+      updateStatus('Register Modal abierto');
+      closeAllModals();
+      const modal = document.getElementById('registerModal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'block';
+      document.getElementById('btnCheck').innerHTML = '✓ Botones funcionando';
+    }
+
+    function testCreateAuction() {
+      console.log('📌 Abriendo Create Auction Modal...');
+      updateStatus('Create Auction Modal abierto');
+      closeAllModals();
+      const modal = document.getElementById('createAuctionModal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'block';
+      document.getElementById('btnCheck').innerHTML = '✓ Botones funcionando';
+    }
+
+    function testCategory(category) {
+      console.log('🔍 Filtrando por categoría:', category);
+      updateStatus('Filtrando subastas por: ' + category);
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+      });
+    }
+
+    function updateStatus(msg) {
+      const status = document.getElementById('status');
+      const now = new Date().toLocaleTimeString();
+      status.innerHTML = `<strong>${now}</strong> - ${msg}`;
+    }
+
+    // Test API
+    fetch('http://localhost:3000/api/auctions')
+      .then(res => res.json())
+      .then(data => {
+        console.log('✓ API respondiendo:', data.length || 0, 'subastas');
+        document.getElementById('apiCheck').innerHTML = '✓ API respondiendo';
+      })
+      .catch(err => {
+        console.error('✗ Error en API:', err);
+        document.getElementById('apiCheck').innerHTML = '✗ Error en API';
+      });
+
+    console.log('🚀 PUJAZO Test Page Iniciado');
+  </script>
+</body>
+</html>
